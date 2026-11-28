@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Fredoka', sans-serif;
+      background-color: #fde8ef;
+      background-image:
+        radial-gradient(#b59a9e 2.5px, transparent 2.5px),
+        linear-gradient(90deg, #9b8185 0%, #9b8185 32%, transparent 32%);
+      background-size: 36px 36px, 100% 100%;
+      padding: 40px 16px;
+    }
+
+    .contact-card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      border: 6px solid #6b3e26;
+      padding: 28px 24px 24px;
+      background-color: #fff6f8;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(247, 198, 214, 0.35) 0px,
+          rgba(247, 198, 214, 0.35) 14px,
+          transparent 14px,
+          transparent 28px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(247, 198, 214, 0.35) 0px,
+          rgba(247, 198, 214, 0.35) 14px,
+          transparent 14px,
+          transparent 28px
+        );
+      box-shadow: 0 10px 25px rgba(107, 62, 38, 0.15);
+    }
+
+    .kaomoji-tag {
+      position: absolute;
+      top: -34px;
+      right: -12px;
+      background-color: #fcf4a3;
+      color: #ff699e;
+      font-size: 1.85rem;
+      font-weight: 700;
+      padding: 2px 14px;
+      letter-spacing: 2px;
+      border-radius: 4px;
+      box-shadow: 2px 3px 0px rgba(107, 62, 38, 0.15);
+      user-select: none;
+    }
+
+    .header-banner {
+      background-color: #ffd6e5;
+      background-image: radial-gradient(#f5a9c4 3px, transparent 3px);
+      background-size: 18px 18px;
+      border: 4px solid #6b3e26;
+      border-radius: 36px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header-banner h1 {
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      color: #6b3e26;
+      letter-spacing: 2px;
+      text-shadow:
+        -3px -3px 0 #e6f7f2,
+         3px -3px 0 #e6f7f2,
+        -3px  3px 0 #e6f7f2,
+         3px  3px 0 #e6f7f2,
+         0px  4px 0 #e6f7f2;
+    }
+
+    .officers-box {
+      background-color: #ffd6e5;
+      background-image: radial-gradient(#f5a9c4 2.5px, transparent 2.5px);
+      background-size: 16px 16px;
+      border: 4px solid #6b3e26;
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .officers-title {
+      text-align: center;
+      font-size: 1.35rem;
+      color: #6b3e26;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-shadow:
+        -2px -2px 0 #ffffff,
+         2px -2px 0 #ffffff,
+        -2px  2px 0 #ffffff,
+         2px  2px 0 #ffffff;
+    }
+
+    .officers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .officer-item {
+      display: block;
+      background-color: #fff6f8;
+      border: 3px solid #6b3e26;
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .officer-item:hover {
+      transform: translateY(-2px);
+      background-color: #ffeaf2;
+    }
+
+    .officer-item.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .officer-role {
+      display: block;
+      font-size: 0.78rem;
+      color: #ff5c97;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .officer-name {
+      display: block;
+      font-size: 0.98rem;
+      color: #6b3e26;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 16px;
+      align-items: center;
+    }
+
+    .menu-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      background-color: #ff85b3;
+      background-image: radial-gradient(#ffffff 3px, transparent 3px);
+      background-size: 16px 16px;
+      border: 4px solid #6b3e26;
+      border-radius: 18px;
+      padding: 16px 10px;
+      color: #6b3e26;
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-shadow:
+        -2px -2px 0 #ffffff,
+         2px -2px 0 #ffffff,
+        -2px  2px 0 #ffffff,
+         2px  2px 0 #ffffff,
+         0px  2px 0 #ffffff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 0 #6b3e26;
+    }
+
+    .menu-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .mascot-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 6px;
+    }
+
+    .mascot-box svg {
+      width: 100%;
+      max-width: 195px;
+      height: auto;
+    }
+
+    .return-wrapper {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .return-wrapper .menu-btn {
+      width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      .officers-grid,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mascot-box {
+        order: 5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contact-card">
+    <div class="kaomoji-tag">(๑ ɷ ๑;)</div>
+
+    <header class="header-banner">
+      <h1>CONTACT US</h1>
+    </header>
+
+    <section class="officers-box">
+      <h2 class="officers-title">CLUB OFFICERS</h2>
+      <div class="officers-grid">
+        <div class="officer-item">
+          <span class="officer-role">Mayor</span>
+          <span class="officer-name">Ayumi Hanawa</span>
+        </div>
+        <div class="officer-item">
+          <span class="officer-role">Vice Mayor</span>
+          <span class="officer-name">Atasha Buling</span>
+        </div>
+        <div class="officer-item">
+          <span class="officer-role">Secretary</span>
+          <span class="officer-name">Raizza Asombrado</span>
+        </div>
+        <div class="officer-item">
+          <span class="officer-role">Treasurer</span>
+          <span class="officer-name">Sophia Delfin</span>
+        </div>
+        <div class="officer-item">
+          <span class="officer-role">Auditor</span>
+          <span class="officer-name">Mika Tordilla</span>
+        </div>
+        <div class="officer-item">
+          <span class="officer-role">PRO</span>
+          <span class="officer-name">Luciela Marquez</span>
+        </div>
+        <div class="officer-item full-width">
+          <span class="officer-role">Sgt. at Arms</span>
+          <span class="officer-name">Tayag &amp; Cruz</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <a href="file:///C:/Users/ACER/Downloads/moemoe2.html" class="menu-btn">REGISTRATION</a>
+      <a href="https://csr.edu.ph" class="menu-btn">PHONE NUMBER</a>
+      <a href="https://csr.edu.ph" class="menu-btn">HELP SUPPORT</a>
+      <a href="https://csr.edu.ph" class="menu-btn">CSR ADDRESS</a>
+
+      <div class="mascot-box">
+        <svg viewBox="0 0 220 175" xmlns="http://w3.org">
+          <path d="M 38 125 C 12 128, 12 152, 42 148 Z" fill="#f9c2d6" stroke="#5c331d" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M 35 125 C 32 65, 75 42, 125 45 C 175 48, 205 85, 200 130 C 195 162, 145 165, 95 164 C 55 163, 36 150, 35 125 Z" fill="#ffd9e6" stroke="#5c331d" stroke-width="5"/>
+          <path d="M 105 47 C 135 45, 175 62, 188 92 C 165 82, 142 75, 118 76 C 110 65, 106 55, 105 47 Z" fill="#ff8ab5"/>
+          <path d="M 58 63 L 64 42 L 80 54" fill="#ffd9e6" stroke="#5c331d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 104 53 L 118 40 L 125 60" fill="#ffd9e6" stroke="#5c331d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 78 58 C 74 46, 108 46, 104 58 C 98 63, 84 63, 78 58 Z" fill="#ffffff" stroke="#5c331d" stroke-width="3.5"/>
+          <circle cx="91" cy="43" r="6.5" fill="#e63956" stroke="#5c331d" stroke-width="3"/>
+          <path d="M 91 37 Q 95 28 102 27" fill="none" stroke="#5c331d" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="66" cy="96" r="4.5" fill="#3b2012"/>
+          <circle cx="115" cy="96" r="4.5" fill="#3b2012"/>
+          <path d="M 82 97 Q 86 103 90 96 Q 94 103 98 97" fill="none" stroke="#3b2012" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="22" y1="88" x2="44" y2="91" stroke="#3b2012" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="20" y1="101" x2="43" y2="100" stroke="#3b2012" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="136" y1="91" x2="158" y2="88" stroke="#3b2012" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="137" y1="100" x2="160" y2="101" stroke="#3b2012" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="return-wrapper">
+        <a href="index.html" class="menu-btn">RETURN TO HOME</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
